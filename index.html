@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piano Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Piano Player</h1>
+    <p id="status">Click anywhere or press a key to start.</p>
+    <p class="hint">Lower octave: <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>M</kbd> &nbsp;&middot;&nbsp; sharps: <kbd>S</kbd> <kbd>D</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd></p>
+    <p class="hint">Upper octave: <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>I</kbd> &nbsp;&middot;&nbsp; sharps: <kbd>2</kbd> <kbd>3</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd></p>
+  </header>
+  <div id="piano" aria-label="Piano keyboard"></div>
+  <script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
