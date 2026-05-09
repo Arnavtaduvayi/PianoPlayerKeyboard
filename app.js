@@ -118,6 +118,12 @@ async function ensureAudio() {
 
 let sampler = null;
 function loadSampler() {
+  const delay = new Tone.FeedbackDelay({
+    delayTime: 0.28,
+    feedback: 0.45,
+    wet: 0.35,
+  }).toDestination();
+
   sampler = new Tone.Sampler({
     urls: {
       'C4': 'C4.mp3',
@@ -131,7 +137,7 @@ function loadSampler() {
       'C6': 'C6.mp3',
     },
     baseUrl: 'https://tonejs.github.io/audio/salamander/',
-    release: 1,
+    release: 1.6,
     onload: () => {
       statusEl.textContent = 'Ready. Play with your keyboard or click the keys.';
     },
@@ -139,7 +145,7 @@ function loadSampler() {
       statusEl.textContent = 'Failed to load piano samples. Check your internet connection.';
       console.error('Sampler error:', err);
     },
-  }).toDestination();
+  }).connect(delay);
 }
 
 window.addEventListener('keydown', async (e) => {
